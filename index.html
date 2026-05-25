@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Cabin - A Warm Hug for Your Mind</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cozy room lighting overlay (controlled by fireside sounds) -->
+    <div class="room-warmth-overlay" id="warmth-overlay"></div>
+    <!-- Cabin background sparkles -->
+    <div class="cabin-sparkles" id="dust-particles"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Shelf Navigation -->
+        <aside class="cozy-shelf">
+            <div class="cabin-title">
+                <span class="cabin-icon">🏡</span>
+                <h2>Cozy Cabin</h2>
+            </div>
+            
+            <!-- Mascot Dialogue Box -->
+            <div class="mascot-card">
+                <div class="mascot-avatar">☕✨</div>
+                <div class="mascot-dialogue">
+                    <p id="mascot-text">"Welcome in, friend. Take off your boots and stay a while."</p>
+                </div>
+            </div>
+
+            <!-- Shelf Links (Hearth tab removed, Drink Station is default) -->
+            <nav class="shelf-links">
+                <button class="shelf-btn active" data-tab="brewer">
+                    <span class="btn-emoji">☕</span>
+                    <span>Drink Station</span>
+                </button>
+                <button class="shelf-btn" data-tab="rug">
+                    <span class="btn-emoji">🐱</span>
+                    <span>Pet Biscuit</span>
+                </button>
+                <button class="shelf-btn" data-tab="desk">
+                    <span class="btn-emoji">✉️</span>
+                    <span>Writing Desk</span>
+                </button>
+                <button class="shelf-btn" data-tab="window">
+                    <span class="btn-emoji">🪟</span>
+                    <span>Cabin Window</span>
+                </button>
+            </nav>
+
+            <!-- Integrated Ambiance Controls (Hearth controls merged into sidebar) -->
+            <div class="sidebar-ambiance-widget">
+                <h4>🌲 Cabin Sounds</h4>
+                <div class="sound-quick-mixer">
+                    <div class="quick-sound-row">
+                        <span>🔥 Fire</span>
+                        <button class="quick-play-btn" id="btn-fire">Play</button>
+                    </div>
+                    <div class="quick-sound-row">
+                        <span>🌧️ Rain</span>
+                        <button class="quick-play-btn" id="btn-rain">Play</button>
+                    </div>
+                    <div class="quick-sound-row">
+                        <span>🎐 Chimes</span>
+                        <button class="quick-play-btn" id="btn-chimes">Play</button>
+                    </div>
+                    <div class="quick-sound-row">
+                        <span>🎹 Piano</span>
+                        <button class="quick-play-btn" id="btn-piano">Play</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shelf-footer">
+                <p>You are safe here 🤍</p>
+                <p class="tagline">Take all the time you need.</p>
+            </div>
+        </aside>
+
+        <!-- Main Cabin Space -->
+        <main class="cabin-space">
+            <!-- Top Comfort Bar -->
+            <header class="comfort-bar">
+                <div class="greeting-box">
+                    <h1 id="greeting">Come rest, friend 🪵</h1>
+                    <p id="sub-greeting">The fire is lit. Let's make you feel comfortable.</p>
+                </div>
+                <div class="comfort-actions">
+                    <button class="cozy-pill-btn" id="global-mute-btn">
+                        <span id="audio-status-icon">🔊</span> Sounds Active
+                    </button>
+                </div>
+            </header>
+
+            <!-- SECTION: Hot Drink Corner (DEFAULT PANEL) -->
+            <section class="cabin-panel active" id="panel-brewer">
+                <div class="card brewer-card">
+                    <div class="brewer-header">
+                        <h2>☕ Hot Cocoa & Cold Drinks</h2>
+                        <p>Customize a warm mug of cocoa or a refreshing cup of cold coffee. Toggle ingredients below to see them appear instantly, then brew and sip it!</p>
+                    </div>
+
+                    <div class="brewer-workspace">
+                        <!-- Brewing Options -->
+                        <div class="brewer-options">
+                            <div class="option-group">
+                                <h4>1. Pick a Drink</h4>
+                                <div class="option-grid">
+                                    <button class="option-btn active" data-drink="cocoa">Chocolate Cocoa</button>
+                                    <button class="option-btn" data-drink="coldcoffee">Cold Coffee 🧊</button>
+                                    <button class="option-btn" data-drink="chamomile">Chamomile Tea</button>
+                                    <button class="option-btn" data-drink="matcha">Sweet Matcha</button>
+                                </div>
+                            </div>
+
+                            <div class="option-group">
+                                <h4>2. Add Toppings</h4>
+                                <div class="toppings-list">
+                                    <label class="topping-item">
+                                        <input type="checkbox" value="marshmallow" id="top-marshmallow" checked>
+                                        <span>Soft Marshmallows ☁️</span>
+                                    </label>
+                                    <label class="topping-item">
+                                        <input type="checkbox" value="cinnamon" id="top-cinnamon">
+                                        <span>Cinnamon Dust 🍂</span>
+                                    </label>
+                                    <label class="topping-item">
+                                        <input type="checkbox" value="whipped" id="top-whipped">
+                                        <span>Whipped Cream 🍦</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button class="primary-cozy-btn" id="brew-btn">Brew Comfort Drink ☕</button>
+                        </div>
+
+                        <!-- Interactive Mug Display -->
+                        <div class="mug-display-container">
+                            <div class="steam-container" id="steam-container">
+                                <!-- Steam particles injected via JS -->
+                            </div>
+                            
+                            <!-- Visiting Biscuit the Cat (initially hidden/off-screen) -->
+                            <div class="mug-cat-wrapper" id="mug-cat">
+                                <div class="cat-thought-bubble" id="mug-cat-thoughts">🐾 Mmm...</div>
+                                <div class="cat-body">
+                                    <div class="cat-tail"></div>
+                                    <div class="cat-head">
+                                        <div class="cat-ear-left"></div>
+                                        <div class="cat-ear-right"></div>
+                                        <div class="cat-eyes-sleeping"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Clickable Mug for sipping -->
+                            <div class="cozy-mug-wrapper" id="mug-graphic" title="Take a sip!">
+                                <div class="mug-handle"></div>
+                                <!-- Striped Straw for Cold Coffee -->
+                                <div class="straw-graphic" id="graphic-straw"></div>
+                                <div class="mug-body">
+                                    <!-- Inside drink liquid -->
+                                    <div class="mug-liquid cocoa" id="mug-liquid">
+                                        <!-- Interactive Toppings -->
+                                        <div class="whipped-cream-graphic" id="graphic-whipped"></div>
+                                        
+                                        <div class="marshmallows-graphic" id="graphic-marshmallows">
+                                            <span class="m-1">☁️</span>
+                                            <span class="m-2">☁️</span>
+                                            <span class="m-3">☁️</span>
+                                        </div>
+
+                                        <!-- Ice Cubes for Cold Coffee -->
+                                        <div class="ice-cubes-graphic" id="graphic-ice">
+                                            <span class="i-1">🧊</span>
+                                            <span class="i-2">🧊</span>
+                                            <span class="i-3">🧊</span>
+                                        </div>
+
+                                        <div class="cinnamon-graphic" id="graphic-cinnamon"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mug-action-area">
+                                <p class="mug-instructions" id="mug-instruction-text">Toggle ingredients and click Brew!</p>
+                                <button class="sip-pill-btn" id="sip-btn" style="display: none;">Take a Sip 👄</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Cozy Rug (Pet the Cat) -->
+            <section class="cabin-panel" id="panel-rug">
+                <div class="card rug-card">
+                    <div class="rug-header">
+                        <h2>🐱 Cozy Rug & Sleeping Companion</h2>
+                        <p>Biscuit is sleeping peacefully on a warm wool rug. Click and hold to pet Biscuit—you will hear Biscuit purr, vibrating with relaxation.</p>
+                    </div>
+
+                    <div class="pet-area">
+                        <div class="cozy-rug">
+                            <!-- Cat Treat (initially hidden/off-screen) -->
+                            <div class="cat-treat" id="cat-treat">🐟</div>
+                            
+                            <div class="sleeping-cat-wrapper" id="sleeping-cat">
+                                <div class="cat-thought-bubble" id="cat-thoughts">💤</div>
+                                <div class="cat-body">
+                                    <div class="cat-tail"></div>
+                                    <div class="cat-head">
+                                        <div class="cat-ear-left"></div>
+                                        <div class="cat-ear-right"></div>
+                                        <div class="cat-eyes-sleeping"></div>
+                                        <div class="cat-eyes-awake"></div>
+                                    </div>
+                                </div>
+                                <div class="pet-glow-pulse"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pet-status">
+                        <p id="pet-instruction">Click and hold on Biscuit to pet them...</p>
+                        <p class="sub-instruction" id="purr-level">Purr Level: Quiet</p>
+                        <button class="primary-cozy-btn" id="feed-biscuit-btn" style="margin-top: 1rem; width: auto; max-width: 220px; display: inline-block;">🐟 Give Biscuit a Treat</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Writing Desk (Paper Plane Shredder) -->
+            <section class="cabin-panel" id="panel-desk">
+                <div class="card desk-card">
+                    <div class="desk-header">
+                        <h2>✉️ The Writing Desk</h2>
+                        <p>Write down any heavy thoughts, worries, or sadness lingering in your mind. We will fold them into a paper plane and let them drift out of the window into the quiet evening sky.</p>
+                    </div>
+
+                    <div class="desk-workspace">
+                        <div class="letter-pad" id="letter-pad">
+                            <textarea id="worry-letter-input" placeholder="Dear journal, today I feel heavy about..."></textarea>
+                            <div class="letter-footer">
+                                <span class="letter-ink">Ink remaining: <strong id="ink-count">100%</strong></span>
+                                <button class="primary-cozy-btn" id="letter-fly-btn">Fold & Fly Out 🕊️</button>
+                            </div>
+                        </div>
+
+                        <!-- Paper plane flight envelope -->
+                        <div class="flight-window-wrapper" id="flight-window">
+                            <!-- Hand drawn window grid -->
+                            <div class="window-frame"></div>
+                            <div class="sunset-background">
+                                <div class="sunset-sun"></div>
+                                <div class="sunset-cloud-1">☁️</div>
+                                <div class="sunset-cloud-2">☁️</div>
+                            </div>
+                            
+                            <!-- Animated Plane -->
+                            <div class="paper-plane" id="paper-plane">
+                                <svg viewBox="0 0 24 24" class="plane-svg">
+                                    <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" fill="#FFF"/>
+                                </svg>
+                            </div>
+
+                            <p class="window-instruction" id="window-status">Folding your letter...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Cabin Window (Compliments) -->
+            <section class="cabin-panel" id="panel-window">
+                <div class="card window-card">
+                    <div class="window-header">
+                        <h2>🪟 Cabin Window</h2>
+                        <p>Tap on the window panes to let in warm sunbeams. Each beam carries a handwritten note of care, encouragement, and reminders for your heart.</p>
+                    </div>
+
+                    <div class="interactive-window-pane">
+                        <div class="window-pane-grid">
+                            <div class="window-glass-pane" id="pane-1"><span>☀️</span></div>
+                            <div class="window-glass-pane" id="pane-2"><span>☀️</span></div>
+                            <div class="window-glass-pane" id="pane-3"><span>☀️</span></div>
+                            <div class="window-glass-pane" id="pane-4"><span>☀️</span></div>
+                        </div>
+
+                        <!-- Note display glassbox -->
+                        <div class="sunbeam-note-card" id="sunbeam-note">
+                            <div class="note-paper">
+                                <span class="note-pin">📌</span>
+                                <p class="note-text" id="note-message">Click a window pane to catch a sunbeam note...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="window-history">
+                        <h4>Notes Pinboard:</h4>
+                        <div class="pinboard-grid" id="pinboard-list">
+                            <!-- Pinboard items loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
